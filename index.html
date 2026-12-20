@@ -237,6 +237,31 @@
   .demo-hint{margin:0;color:var(--ink-soft);font-size:16.5px;font-weight:700;text-align:left}
 
   /* ---------- sections ---------- */
+
+  /* ---------- promo video ---------- */
+  .video-section{padding:8px 0 84px}
+  .video-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:58px;align-items:center}
+  .video-copy{min-width:0}
+  .video-copy .section-lede{margin-bottom:26px}
+  .video-points{margin:0;padding:0;list-style:none;display:grid;gap:14px;max-width:34em}
+  .video-points li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-soft);font-size:16.5px;font-weight:700}
+  .video-points .tick{flex:none;display:grid;place-items:center;width:30px;height:30px;border:2.5px solid var(--purple);border-radius:10px;background:var(--yellow-2);color:var(--purple);font-weight:900;transform:rotate(-4deg)}
+  .video-points li:nth-child(2) .tick{background:var(--pink)}
+  .video-points li:nth-child(3) .tick{background:var(--green);color:var(--white)}
+  .video-phone{position:relative;justify-self:center;width:min(100%,380px);transform:rotate(1.2deg)}
+  .video-phone video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--purple);border:4px solid var(--purple);border-radius:40px;box-shadow:12px 12px 0 var(--pink)}
+  .video-sticker{position:absolute;z-index:2;top:-18px;left:-14px;padding:8px 16px;background:var(--yellow);color:var(--purple);border:3px solid var(--purple);border-radius:999px;box-shadow:5px 5px 0 var(--green);font-family:"Fredoka",sans-serif;font-size:16px;font-weight:700;transform:rotate(-5deg)}
+  .video-note{margin:16px 4px 0;text-align:center;color:var(--ink-soft);font-size:14.5px;font-weight:800}
+  @media (max-width:900px){
+    .video-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+    .video-copy{max-width:760px}
+  }
+  @media (max-width:560px){
+    .video-section{padding-bottom:68px}
+    .video-phone{width:min(100%,340px)}
+    .video-sticker{left:8px}
+  }
+
   section{padding:72px 0}
   h2{margin:0 0 16px;font-size:clamp(38px,5vw,56px);font-weight:700}
   h2 em{
@@ -651,6 +676,28 @@
         </div>
       </div>
     </div>
+    </div>
+  </section>
+
+  <section class="video-section" aria-labelledby="video-heading">
+    <div class="wrap video-grid">
+      <div class="video-copy">
+        <h2 id="video-heading">See it in <em>20 seconds</em></h2>
+        <p class="section-lede">Press play and watch a real reading session: open the news, read Italian with English under every line, tap a word, save it for review.</p>
+        <ul class="video-points">
+          <li><span class="tick" aria-hidden="true">✓</span><span>Real Italian texts, never textbook dialogues</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Tap any word for its meaning and grammar</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Saved words come back as review cards</span></li>
+        </ul>
+      </div>
+      <div class="video-phone">
+        <div class="video-sticker" aria-hidden="true">Sound on!</div>
+        <video controls playsinline preload="metadata" poster="assets/poche-parole-promo-v3-poster.jpg" width="1080" height="1920" aria-label="20-second Poche Parole introduction video">
+          <source src="assets/poche-parole-promo-v3.mp4" type="video/mp4" />
+          Your browser cannot play this video. <a href="assets/poche-parole-promo-v3.mp4">Download the 20-second introduction</a> instead.
+        </video>
+        <p class="video-note">20 seconds · free on Android · testers first</p>
+      </div>
     </div>
   </section>
   <section aria-labelledby="how-heading">
