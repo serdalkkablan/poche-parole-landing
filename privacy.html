@@ -26,7 +26,7 @@
   <body>
     <main>
       <h1>Poche Parole — Privacy</h1>
-      <p class="lede">Last updated: 19 December 2026</p>
+      <p class="lede">Last updated: 22 December 2026</p>
 
       <div class="card">
         <p><strong>The short version:</strong> Poche Parole is a local-first reading app. It has no account, no analytics, no advertising SDK, and it does not upload your books, notes, highlights or reading progress. Those live in your browser or app storage on your device.</p>
@@ -37,7 +37,7 @@
         <li>Books and EPUB/PDF text you import, and the page you stopped on.</li>
         <li>Saved words and sentences, spaced-repetition progress, grammar scores and mistakes.</li>
         <li>Highlights, notes, reading settings, theme and daily progress.</li>
-        <li>Downloaded news stories and their full text.</li>
+        <li>News headlines you have seen. Article text is not stored in the app.</li>
       </ul>
       <p>The Android app turns off Android's cloud backup and device transfer, so none of this is copied to a Google account. A backup is made only when you ask for one, from Saved → Backup, and that file stays where you put it.</p>
 
@@ -46,7 +46,7 @@
       <ul>
         <li><strong>Word meanings:</strong> the word you tap, and the words on a page you ask the app to gloss, are sent to Google's public dictionary endpoint (<code>clients5.google.com</code>), the same one Chrome's built-in dictionary uses. If that endpoint does not answer, the same word goes to MyMemory (<code>api.mymemory.translated.net</code>).</li>
         <li><strong>Translation:</strong> a sentence or paragraph you translate is sent to those two services as well, and the English comes back. Text you have already translated is kept on your device, so it is not sent again.</li>
-        <li><strong>News:</strong> the app fetches RSS feeds directly from licensed Italian sources (Governo italiano, Ministero dell'Interno, Global Voices in Italiano, Parlamento europeo), whose text is published for reuse with attribution. Article pages are never scraped. There is no server of ours in between. In a web browser, where a feed cannot be read directly, the feed address may go to <code>api.rss2json.com</code> instead. Only the feed or article address is sent — never a book, a note or anything about you.</li>
+        <li><strong>News:</strong> the app shows headlines and their source only, from popular Italian news channels. English is shown below the headline words, and a copy button lets you copy the headline. Tapping a headline opens the publisher's own website, where the full article lives. A Translate button sends the headline text to the translation services above so the English can be shown. No article text is stored or scraped in the app, and there is no server of ours in between. Only the feed or headline address is sent — never a book, a note or anything about you.</li>
         <li><strong>Natural voice:</strong> the good Italian voice is made on your phone, so <strong>the text being read aloud never leaves it</strong>. The first time you ask for that voice, the app downloads the voice file (about 61 MB) from <code>huggingface.co</code> and the speech engine's phoneme data from <code>cdn.jsdelivr.net</code>. After that it reads offline. If you never download it, the app uses the phone's own Italian voice, and nothing is downloaded.</li>
         <li><strong>Word notes in the word card:</strong> the word is also sent to Wiktionary and Tatoeba for extra definitions and example sentences.</li>
       </ul>
@@ -65,7 +65,7 @@
       <ul>
         <li>Export a backup at any time from Saved → Backup.</li>
         <li>Delete individual books, saved items, highlights or all app data from the app or Android settings.</li>
-        <li>Read offline once a story or book has been downloaded.</li>
+        <li>Read offline once a book has been downloaded.</li>
       </ul>
 
       <h2>Contact</h2>
