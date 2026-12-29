@@ -6,7 +6,7 @@ GitHub Pages from the `main` branch of this repository.
 - Live site: https://serdalkkablan.github.io/poche-parole-landing/
 - Privacy policy (the URL used in the app and the Play listing):
   https://serdalkkablan.github.io/poche-parole-landing/privacy.html
-- Support: serdalkablan@gmail.com
+- Support: pocheparole.communication@gmail.com
 
 ## How it deploys
 
@@ -36,6 +36,6 @@ or removed.
   or tap-through-to-the-publisher wording.
 - Listening uses the phone's Italian text-to-speech voice. Do not
   claim a downloadable or on-device natural voice.
-- Tester and support mailto links go to serdalkablan@gmail.com.
+- Tester and support mailto links go to pocheparole.communication@gmail.com.
 - On launch day, swap the tester call to action for the Google Play
   link on the landing page and keyword pages.
