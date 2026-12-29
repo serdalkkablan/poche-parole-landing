@@ -29,7 +29,7 @@
       <p class="lede">Last updated: 28 December 2026</p>
 
       <div class="card">
-        <p><strong>The short version:</strong> Poche Parole is a local-first reading app. It has no account and no analytics, and it does not upload your books, notes, highlights or reading progress. Those live in your browser or app storage on your device.</p>
+        <p><strong>The short version:</strong> Poche Parole is a local-first reading app. It has no account and no third-party analytics SDK, and it does not upload your books, notes, highlights or reading progress. Those live in your browser or app storage on your device. One anonymous usage counter on our own server records that the app opened and that someone read that day.</p>
       </div>
 
       <h2>What stays on your device</h2>
@@ -42,15 +42,17 @@
       <p>The Android app turns off Android's cloud backup and device transfer, so none of this is copied to a Google account. A backup is made only when you ask for one, from Saved → Backup, and that file stays where you put it.</p>
 
       <h2>Network requests</h2>
-      <p>When you ask the app to do something that needs the internet, it makes a request directly from your device:</p>
+      <p>When you ask the app to do something that needs the internet, it sends a request to the app's own server (a Cloudflare Worker at <code>poche-parole-news.stigerk-99.workers.dev</code>):</p>
       <ul>
-        <li><strong>Word meanings:</strong> the word you tap, and the words on a page you ask the app to gloss, are sent to Google's public dictionary endpoint (<code>clients5.google.com</code>), the same one Chrome's built-in dictionary uses. If that endpoint does not answer, the same word goes to MyMemory (<code>api.mymemory.translated.net</code>).</li>
-        <li><strong>Translation:</strong> a sentence or paragraph you translate is sent to those two services as well, and the English comes back. Text you have already translated is kept on your device, so it is not sent again.</li>
-        <li><strong>News:</strong> when you open Notizie, the app fetches the current Italian news texts from our news server (hosted on Cloudflare). That server sees your IP address and the time of the request, as any web server does. The source for each text is shown in the reader, with a link to the source. No newspaper article text or photos are copied into the app.</li>
-        <li><strong>Natural voice:</strong> the Italian voice is made on your phone, so <strong>the text being read aloud never leaves it</strong>. The first time you ask for that voice, the app downloads the voice file (about 61 MB) from <code>huggingface.co</code> and the speech engine's phoneme data from <code>cdn.jsdelivr.net</code>. After that it reads offline. If you never download it, the app uses the phone's own Italian voice, and nothing is downloaded.</li>
-        <li><strong>Word notes in the word card:</strong> the word is also sent to Wiktionary and Tatoeba for extra definitions and example sentences.</li>
+        <li><strong>Word meanings and translation:</strong> the word, sentence or page text you tap or translate goes to our Worker. The Worker passes that text to <strong>Google Cloud Translation</strong> (a licensed Google API; the key stays on the server) and returns the English or Italian. The Worker does not store the text. Google processes it under Google's Cloud Translation terms. No other translation service is called directly from the app. Text you have already translated is kept on your device, so it is not sent again.</li>
+        <li><strong>News:</strong> when you open Notizie, the app fetches the current Italian news texts from the same Worker. That server sees your IP address and the time of the request, as any web server does. The source for each text is shown in the reader, with a link to the source. No newspaper article text or photos are copied into the app.</li>
+        <li><strong>Reading aloud:</strong> the phone's own Italian voice speaks the text (Android text-to-speech; the browser voice in a web preview). <strong>The text being read aloud never leaves the phone</strong>. The app downloads no voice file and bundles no speech engine. If Android has no Italian voice, the app tells you how to add one in the phone settings.</li>
+        <li><strong>Word notes in the word card:</strong> the word is also sent to Wiktionary and Tatoeba for extra definitions and example sentences. Wiktionary text is CC BY-SA 4.0; Tatoeba sentences are CC BY 2.0 FR, and each one shows its author in the word card.</li>
       </ul>
-      <p>These requests carry only the text being looked up. They carry no name, no account, no identifier and no location, and the app keeps no copy of what comes back except the translation cache on your device.</p>
+      <p>These requests carry only the text being looked up. They carry no name, no account, no advertising ID and no location. The app keeps no copy of what comes back except the translation cache on your device.</p>
+
+      <h2>Anonymous usage counter</h2>
+      <p>To measure whether the app is useful after the first week, the app sends two small events to our Worker: <code>open</code> when the app is opened, and <code>read</code> after a reading action (pressing Translate, opening a news article, opening a story). Each event is sent at most once a day. The only identifier is a random number made on your device when you install the app; it is not an advertising ID, an account or a hardware ID. The Worker stores the install date and the days on which the app was opened or used for reading. It stores no text, no book titles, no words, no email and no location. This lets us see Day 1 and Day 7 return rates and weekly readers. Clearing app data or uninstalling deletes the random number; a later install gets a new one. The counter is not shared with advertisers and is not used for advertising.</p>
 
       <h2>Notifications</h2>
       <p>If you turn on news notifications, the app asks Android for permission and schedules a local notification. No push token or account is created.</p>
@@ -61,7 +63,7 @@
       <p>If you buy Remove ads, the app stops requesting ads. Google Play processes the purchase; Poche Parole does not receive your card details.</p>
 
       <h2>Purchases</h2>
-      <p>The app is free to read and has no subscription or paid tier. After the first 7 days, light ads may appear only at natural end points, never while reading. A one-time Remove ads purchase is processed by Google Play when configured.</p>
+      <p>The app is free to read and has no subscription or paid tier. After the first 7 days, light ads may appear only at natural end points, never while reading. A one-time Remove ads purchase is processed by Google Play. The app keeps only a yes/no “ads removed” flag on your device to unlock the purchase.</p>
 
       <h2>Children</h2>
       <p>The app does not knowingly collect personal information from children. It has no account system. Ads are light, consent-based where required, and never shown while reading.</p>
