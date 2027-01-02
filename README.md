@@ -1,7 +1,13 @@
-# poche-parole-landing
+# Poche Parole landing page
 
-Poche Parole landing page, keyword pages and privacy policy, served by
-GitHub Pages from the `main` branch of this repository.
+The landing page for Poche Parole, a free Italian reader for Android.
+
+**Live site:** https://serdalkkablan.github.io/poche-parole-landing/
+
+![Poche Parole landing page](screenshot.svg)
+
+This repository holds the landing page, keyword pages and privacy policy,
+served by GitHub Pages from the `main` branch.
 
 - Live site: https://serdalkkablan.github.io/poche-parole-landing/
 - Privacy policy (the URL used in the app and the Play listing):
